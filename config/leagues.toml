@@ -8,3 +8,15 @@ current_season = "2627"
 # Finished seasons that legitimately differ from a full double round-robin.
 [known_match_counts]
 F1_1920 = 279 # abandoned in March 2020
+
+[odds_api]
+region = "eu"
+# Matches further away are left out. A league without matches in the window costs no credits.
+days_ahead = 7
+
+[odds_api.sport_keys]
+E0 = "soccer_epl"
+SP1 = "soccer_spain_la_liga"
+I1 = "soccer_italy_serie_a"
+D1 = "soccer_germany_bundesliga"
+F1 = "soccer_france_ligue_one"

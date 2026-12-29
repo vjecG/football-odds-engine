@@ -12,6 +12,9 @@
 | 008 | 2026-12-29 | Implausible market averages go to `quarantined_odds` | One wrong bookmaker price distorts the average and the true value is unknown | Only catches errors large enough to break the overround; 2 rows so far |
 | 009 | 2026-12-29 | No xG features; rolling shots and shots on target instead. Replaces the Understat plan | No reliable free xG history: FBref removed it, Understat is down, football-data.co.uk has only 2026/27. Shots are present for 13,212 of 13,213 matches | Shots ignore chance quality: the shots on target difference correlates 0.72 with the xG difference (754 matches, 2026/27) |
 | 010 | 2026-12-29 | Shot counts are blanked when shots on target exceed all shots | The wrong number cannot be identified; the result itself is still valid | Affects 2 matches, and only catches impossible values |
+| 011 | 2026-12-29 | Each odds snapshot is a new compressed file with the raw API response | Snapshots cannot be collected again, so parsing mistakes must stay fixable; separate files never conflict in Git | Many small files, which need a parsing step before analysis |
+| 012 | 2026-12-29 | Only matches that have not started, up to 7 days ahead | In-play prices already contain the score; a league without matches costs no credits | No opening prices from earlier than a week before the match |
+| 013 | 2026-12-30 | GitHub Actions collects odds and commits them to a private repository | No server to maintain; the commit history shows when each snapshot arrived | Runs can be late or skipped, so gaps are reported; a schedule in a public repository stops after 60 days without activity |
 
 ## Mistakes and surprises
 
