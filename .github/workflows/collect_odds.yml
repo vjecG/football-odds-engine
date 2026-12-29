@@ -21,25 +21,43 @@ jobs:
   collect:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    defaults:
+      run:
+        # Unlike the default shell, this one also fails when a command before a pipe fails.
+        shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - name: Check secrets
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          DATA_REPO_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
+        run: |
+          missing=0
+          for name in ODDS_API_KEY DATA_REPO_TOKEN; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Repository secret $name is not set"
+              missing=1
+            fi
+          done
+          exit $missing
+      - uses: actions/checkout@v5
       # The API terms forbid redistribution, so snapshots go to a private repository.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           repository: ${{ github.repository_owner }}/football-odds-data
           token: ${{ secrets.DATA_REPO_TOKEN }}
           path: odds-data
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
       - run: pip install .
       - name: Collect
+        id: collect
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: football-engine collect-odds --out odds-data/snapshots
       # Also runs when some leagues failed, to keep the snapshots that did succeed.
       - name: Save
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.collect.outcome != 'skipped' }}
         working-directory: odds-data
         run: |
           git config user.name "github-actions[bot]"
@@ -50,5 +68,5 @@ jobs:
           git pull --rebase
           git push
       - name: Report gaps
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.collect.outcome != 'skipped' }}
         run: football-engine odds-gaps --out odds-data/snapshots | tee -a "$GITHUB_STEP_SUMMARY"

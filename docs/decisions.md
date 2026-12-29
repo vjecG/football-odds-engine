@@ -31,3 +31,7 @@ Format: what happened, how it was noticed, what prevents it now.
 - **2026-12-29: result without statistics, open question.** Union Berlin - Bochum (2024/25) is 0-2
   with no shot counts, which suggests a result awarded off the pitch. Still to decide whether such
   matches belong in the training data.
+- **2026-12-30: a failing step shown as successful.** In the first `collect-odds` run a secret was
+  missing and the program was never installed, yet "Report gaps" passed: the default shell only
+  checks the last command of a pipe. The workflow now uses a shell with `pipefail`, checks the
+  secrets first and skips later steps when nothing was collected.
