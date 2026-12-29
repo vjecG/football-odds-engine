@@ -1,0 +1,10 @@
+# Codes as used by football-data.co.uk.
+leagues = ["E0", "SP1", "I1", "D1", "F1"]
+seasons = ["1920", "2021", "2122", "2223", "2324", "2425", "2526", "2627"]
+
+# Still being played: not checked for completeness, downloaded again with --refresh.
+current_season = "2627"
+
+# Finished seasons that legitimately differ from a full double round-robin.
+[known_match_counts]
+F1_1920 = 279 # abandoned in March 2020
