@@ -40,6 +40,8 @@ jobs:
           done
           exit $missing
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
       # The API terms forbid redistribution, so snapshots go to a private repository.
       - uses: actions/checkout@v5
         with:
